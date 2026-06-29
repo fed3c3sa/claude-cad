@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "claude-cad",
+  "displayName": "Claude CAD",
+  "version": "0.1.0",
+  "description": "All-in-one CAD/3D/2D toolkit: parametric solid modeling (build123d & OpenSCAD), 2D technical drafting, DXF interchange, and mesh/3D-print prep — producing real STEP/STL/3MF/DXF/SVG. Optional Blender, FreeCAD, Rhino and cloud generators wired in on demand.",
+  "author": {
+    "name": "Federico Cesarini",
+    "email": "mail.fede.cesarini@gmail.com"
+  },
+  "homepage": "https://github.com/fed3c3sa/claude-cad",
+  "repository": "https://github.com/fed3c3sa/claude-cad",
+  "license": "MIT",
+  "keywords": [
+    "cad",
+    "3d",
+    "2d",
+    "step",
+    "stl",
+    "3mf",
+    "dxf",
+    "svg",
+    "3d-printing",
+    "parametric",
+    "build123d",
+    "openscad",
+    "ezdxf",
+    "trimesh",
+    "mesh",
+    "engineering",
+    "cnc",
+    "laser"
+  ],
+  "mcpServers": "./.mcp.json"
+}

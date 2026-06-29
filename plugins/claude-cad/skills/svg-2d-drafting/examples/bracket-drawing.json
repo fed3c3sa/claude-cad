@@ -1,0 +1,52 @@
+{
+  "sheet": {
+    "size": "A4",
+    "margin": 10,
+    "border": true
+  },
+  "titleBlock": {
+    "title": "L-BRACKET PLATE",
+    "author": "F. Cesarini",
+    "date": "2026-06-29",
+    "scale": "1:1",
+    "sheet": "1/1",
+    "drawingNo": "CC-BRK-001",
+    "company": "claude-cad",
+    "width": 175,
+    "extra": {
+      "material": "Steel S235",
+      "thickness": "3 mm"
+    }
+  },
+  "layers": [
+    { "name": "visible",   "color": "#101010", "weight": 0.5 },
+    { "name": "hidden",    "color": "#404040", "weight": 0.3, "dash": "3,2" },
+    { "name": "center",    "color": "#a02020", "weight": 0.25, "dash": "8,2,1.5,2" },
+    { "name": "dimension", "color": "#0050b0", "weight": 0.25 },
+    { "name": "text",      "color": "#101010", "weight": 0.25 }
+  ],
+  "entities": [
+    { "type": "rect", "x": 45, "y": 60, "w": 110, "h": 70, "layer": "visible" },
+
+    { "type": "circle", "center": [62, 113], "r": 5, "layer": "visible" },
+    { "type": "centermark", "center": [62, 113], "size": 8 },
+
+    { "type": "circle", "center": [138, 113], "r": 5, "layer": "visible" },
+    { "type": "centermark", "center": [138, 113], "size": 8 },
+
+    { "type": "circle", "center": [100, 80], "r": 14, "layer": "visible" },
+    { "type": "centermark", "center": [100, 80], "size": 18 },
+
+    { "type": "polyline", "points": [[45, 130], [45, 145], [155, 145], [155, 130]], "layer": "hidden" },
+
+    { "type": "text", "text": "ALL HOLES Ø11 UNLESS NOTED", "at": [45, 45], "height": 3.0, "layer": "text" }
+  ],
+  "dimensions": [
+    { "type": "linear", "p1": [45, 60], "p2": [155, 60], "offset": -12 },
+    { "type": "linear", "p1": [45, 60], "p2": [45, 130], "offset": -12 },
+    { "type": "linear", "p1": [62, 113], "p2": [138, 113], "offset": 24 },
+    { "type": "linear", "p1": [45, 113], "p2": [62, 113], "offset": 32, "orientation": "horizontal" },
+    { "type": "diameter", "center": [100, 80], "r": 14, "angle": 230 },
+    { "type": "diameter", "center": [62, 113], "r": 5, "angle": 135, "text": "10 (x2)" }
+  ]
+}

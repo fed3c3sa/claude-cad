@@ -1,0 +1,168 @@
+{
+  "_comment": "Reference catalog of OPTIONAL power MCP servers. This file is NOT auto-loaded by the plugin. Run /claude-cad:cad-setup (or copy a block manually) to add a chosen server to your Claude Code .mcp.json / `claude mcp add`, or to your Claude Desktop claude_desktop_config.json. None of these run on Cowork/claude.ai (they need a local app or are cloud services). Each entry's `config` is a ready-to-paste mcpServers block; replace placeholder API keys and verify the upstream repo for the latest install instructions.",
+  "_security": "Servers marked \"arbitrary_code_execution\": true let Claude run code inside the host application with NO sandbox. Only enable them in trusted, local sessions.",
+
+  "local_gui": {
+    "blender": {
+      "displayName": "Blender",
+      "repo": "https://github.com/ahujasid/blender-mcp",
+      "stars": "~23k",
+      "platforms": ["Claude Code", "Claude Desktop"],
+      "arbitrary_code_execution": true,
+      "requires": ["Blender 3.0+", "uv", "the BlenderMCP add-on installed inside Blender", "the BlenderMCP server started from the Blender N-panel"],
+      "capabilities": ["create/edit/delete objects", "materials & shaders", "render viewport", "PolyHaven & Sketchfab asset import", "Hyper3D Rodin generation", "STL/OBJ/glTF export", "arbitrary Python in Blender"],
+      "config": {
+        "blender": {
+          "command": "uvx",
+          "args": ["blender-mcp"]
+        }
+      },
+      "notes": "Install the add-on from the repo (addon.py) via Blender > Preferences > Add-ons, then start the server from the BlenderMCP tab before connecting."
+    },
+    "freecad": {
+      "displayName": "FreeCAD",
+      "repo": "https://github.com/neka-nat/freecad-mcp",
+      "stars": "~1.2k",
+      "platforms": ["Claude Code", "Claude Desktop"],
+      "arbitrary_code_execution": true,
+      "requires": ["FreeCAD 1.0 or 1.1", "uv", "the FreeCADMCP addon copied into FreeCAD's Mod directory", "the RPC server started from the 'MCP Addon' workbench"],
+      "capabilities": ["parametric feature-tree CAD (PartDesign)", "document/object CRUD", "parts library insert", "viewport screenshots", "CalculiX FEM analysis", "arbitrary Python in FreeCAD", "STEP/STL export"],
+      "config": {
+        "freecad": {
+          "command": "uvx",
+          "args": ["freecad-mcp"]
+        }
+      },
+      "notes": "Add \"--only-text-feedback\" to args to suppress base64 screenshots and save tokens. Add \"--host\",\"<IP>\" for a remote FreeCAD. Requires Python 3.12+."
+    },
+    "rhino": {
+      "displayName": "Rhino / Grasshopper",
+      "repo": "https://github.com/jingcheng-chen/rhinomcp",
+      "stars": "~0.8k",
+      "platforms": ["Claude Code", "Claude Desktop"],
+      "arbitrary_code_execution": true,
+      "requires": ["Rhino 8 (licensed)", "uv", "the rhinomcp Rhino plugin", "Grasshopper for algorithmic workflows"],
+      "capabilities": ["NURBS modeling", "object CRUD", "Grasshopper definitions", "scene inspection", "RhinoScript/Python execution"],
+      "config": {
+        "rhino": {
+          "command": "uvx",
+          "args": ["rhinomcp"]
+        }
+      },
+      "notes": "Install the Rhino-side plugin from the repo and start it before connecting."
+    },
+    "3dsmax": {
+      "displayName": "Autodesk 3ds Max",
+      "repo": "https://github.com/cl0nazepamm/3dsmax-mcp",
+      "platforms": ["Claude Code", "Claude Desktop (Windows)"],
+      "arbitrary_code_execution": true,
+      "requires": ["3ds Max 2023–2027 (Windows)", "the 3dsmax-mcp bridge installed per repo", "Python"],
+      "capabilities": ["object/scene manipulation (114+ tools)", "modifiers", "materials", "MAXScript/Python execution", "render"],
+      "config": {
+        "3dsmax": {
+          "command": "uv",
+          "args": ["run", "--directory", "/absolute/path/to/3dsmax-mcp", "3dsmax-mcp"]
+        }
+      },
+      "notes": "Windows-only. Clone the repo and point --directory at it; follow the repo for the in-Max listener setup."
+    },
+    "unity": {
+      "displayName": "Unity",
+      "repo": "https://github.com/CoplayDev/unity-mcp",
+      "stars": "~11k",
+      "platforms": ["Claude Code", "Claude Desktop"],
+      "arbitrary_code_execution": true,
+      "requires": ["Unity 6", "the Unity MCP package added to your project", "uv"],
+      "capabilities": ["scene/GameObject manipulation", "asset management", "C# script ops", "play-mode control"],
+      "config": {
+        "unity": {
+          "command": "uvx",
+          "args": ["unity-mcp-server"]
+        }
+      },
+      "notes": "Add the MCP package inside the Unity Editor (Package Manager) first; verify the exact server command in the repo README."
+    }
+  },
+
+  "cloud": {
+    "zoo": {
+      "displayName": "Zoo (Text-to-CAD / KCL)",
+      "repo": "https://zoo.dev  ·  https://github.com/KittyCAD",
+      "platforms": ["Claude Code", "Claude Desktop", "Cowork (only if exposed as a remote HTTPS connector)"],
+      "arbitrary_code_execution": false,
+      "requires": ["a Zoo (zoo.dev) account + ZOO_API_TOKEN"],
+      "capabilities": ["text-to-CAD generation", "cloud B-Rep solid modeling", "STEP/GLTF export — no local app needed"],
+      "config": {
+        "zoo": {
+          "command": "uvx",
+          "args": ["zoo-mcp"],
+          "env": {
+            "ZOO_API_TOKEN": "REPLACE_WITH_YOUR_ZOO_API_TOKEN"
+          }
+        }
+      },
+      "notes": "Cloud-backed, so it works without a local CAD app. Confirm the current package/CLI name at zoo.dev before relying on it; the closest first-party path on the web is Zoo's hosted offerings."
+    },
+    "meshy": {
+      "displayName": "Meshy (text/image-to-3D)",
+      "repo": "https://www.meshy.ai",
+      "platforms": ["Claude Code", "Claude Desktop"],
+      "arbitrary_code_execution": false,
+      "requires": ["a Meshy account + MESHY_API_KEY"],
+      "capabilities": ["text-to-3D", "image-to-3D", "texturing", "GLB/FBX/OBJ export"],
+      "config": {
+        "meshy": {
+          "command": "uvx",
+          "args": ["meshy-mcp"],
+          "env": {
+            "MESHY_API_KEY": "REPLACE_WITH_YOUR_MESHY_API_KEY"
+          }
+        }
+      },
+      "notes": "Generated meshes are great print candidates — pipe them through the mesh-3dprint skill for repair + printability."
+    },
+    "hyper3d_rodin": {
+      "displayName": "Hyper3D Rodin (text/image-to-3D)",
+      "repo": "https://hyper3d.ai  ·  https://developer.hyper3d.ai",
+      "platforms": ["Claude Code", "Claude Desktop"],
+      "arbitrary_code_execution": false,
+      "requires": ["a Hyper3D account + HYPER3D_API_KEY"],
+      "capabilities": ["text-to-3D", "image-to-3D", "high-quality mesh generation"],
+      "config": {
+        "rodin": {
+          "command": "uvx",
+          "args": ["rodin-mcp"],
+          "env": {
+            "HYPER3D_API_KEY": "REPLACE_WITH_YOUR_HYPER3D_API_KEY"
+          }
+        }
+      },
+      "notes": "Also available directly inside blender-mcp's Hyper3D integration if you use Blender."
+    }
+  },
+
+  "commercial_connectors": {
+    "_note": "These are not stdio MCP servers you run locally; they are typically vendor connectors / APIs. Documented here for discovery — follow the vendor docs to connect.",
+    "fusion360": {
+      "displayName": "Autodesk Fusion 360",
+      "docs": "https://www.autodesk.com/products/fusion-360 · community Fusion MCP servers exist on GitHub",
+      "platforms": ["Claude Code", "Claude Desktop"],
+      "requires": ["Fusion 360 + an Autodesk account; a community Fusion MCP add-in"],
+      "notes": "Search GitHub for an actively maintained 'fusion-360-mcp'; install the Fusion add-in and point the MCP server at it."
+    },
+    "onshape": {
+      "displayName": "Onshape",
+      "docs": "https://onshape-public.github.io/docs/  · community onshape-mcp servers exist on GitHub",
+      "platforms": ["Claude Code", "Claude Desktop"],
+      "requires": ["an Onshape account + API access keys (Onshape Developer Portal)"],
+      "notes": "Cloud CAD with a documented REST API; an onshape-mcp wraps it. Good for cloud parametric workflows."
+    },
+    "autocad": {
+      "displayName": "AutoCAD",
+      "docs": "https://github.com/puran-water/autocad-mcp",
+      "platforms": ["Claude Code", "Claude Desktop (Windows)"],
+      "requires": ["AutoCAD (Windows) OR use the bundled dxf-cad skill for headless DXF without AutoCAD"],
+      "notes": "For most DXF interchange you do NOT need AutoCAD — use the headless dxf-cad skill (ezdxf) instead."
+    }
+  }
+}

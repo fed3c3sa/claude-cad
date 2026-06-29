@@ -1,0 +1,41 @@
+{
+  "manifest_version": "0.3",
+  "name": "claude-cad-engine",
+  "display_name": "Claude CAD — build123d engine",
+  "version": "0.1.0",
+  "description": "Headless parametric CAD engine (build123d) for Claude Desktop — generate and export STEP/STL/3MF, render and measure geometry.",
+  "long_description": "The core CAD engine of the claude-cad toolkit. Wraps the build123d MCP server (OpenCASCADE) so Claude Desktop can build parametric solids in a sandboxed session, measure them, render previews, check clearances/printability, and export STEP/STL/3MF/DXF/SVG. Pair it with the claude-cad Skills (uploaded via Settings → Skills) for 2D drafting, DXF, and mesh/3D-print prep.",
+  "author": {
+    "name": "Federico Cesarini",
+    "email": "mail.fede.cesarini@gmail.com"
+  },
+  "homepage": "https://github.com/fed3c3sa/claude-cad",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fed3c3sa/claude-cad"
+  },
+  "documentation": "https://github.com/fed3c3sa/claude-cad#readme",
+  "support": "https://github.com/fed3c3sa/claude-cad/issues",
+  "license": "MIT",
+  "keywords": ["cad", "3d", "step", "stl", "3mf", "build123d", "parametric", "engineering", "3d-printing"],
+  "tools_generated": true,
+  "server": {
+    "type": "uv",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["tool", "run", "--python", "3.12", "build123d-mcp@latest"],
+      "platform_overrides": {
+        "darwin": {
+          "command": "/opt/homebrew/bin/uv"
+        }
+      }
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "python": ">=3.11 <3.13"
+    }
+  }
+}

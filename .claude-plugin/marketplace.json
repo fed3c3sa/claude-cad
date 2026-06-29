@@ -1,0 +1,27 @@
+{
+  "name": "claude-cad",
+  "owner": {
+    "name": "Federico Cesarini",
+    "email": "mail.fede.cesarini@gmail.com"
+  },
+  "metadata": {
+    "description": "All-in-one CAD / 3D / 2D toolkit for Claude — parametric solid modeling, 2D technical drafting, DXF, and mesh / 3D-print prep, with optional Blender, FreeCAD, Rhino and cloud generators.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "claude-cad",
+      "source": "./plugins/claude-cad",
+      "description": "Give Claude broad CAD/3D/2D ability: parametric solids (build123d/OpenSCAD), dimensioned 2D drawings, DXF interchange, and mesh/3D-print prep — producing real STEP/STL/3MF/DXF/SVG files. Works on Claude Code, Claude Desktop, and Cowork.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Federico Cesarini"
+      },
+      "license": "MIT",
+      "category": "engineering",
+      "tags": ["cad", "3d", "2d", "3d-printing", "engineering", "parametric"],
+      "keywords": ["cad", "3d", "2d", "step", "stl", "3mf", "dxf", "svg", "3d-printing", "parametric", "build123d", "openscad", "ezdxf", "trimesh", "mesh", "engineering", "blender", "freecad"],
+      "homepage": "https://github.com/fed3c3sa/claude-cad"
+    }
+  ]
+}
